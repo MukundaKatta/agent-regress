@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from agent_regress.models import (
+from agent_run_diff.models import (
     CaseRegression,
     RegressionReport,
     Run,

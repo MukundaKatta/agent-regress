@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from agent_regress.cli import main
+from agent_run_diff.cli import main
 
 
 def _write_runs(path: Path, runs: list[dict]) -> None:

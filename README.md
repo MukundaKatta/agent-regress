@@ -1,8 +1,8 @@
-# agent-regress
+# agent-run-diff
 
-[![CI](https://github.com/MukundaKatta/agent-regress/actions/workflows/ci.yml/badge.svg)](https://github.com/MukundaKatta/agent-regress/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/agent-regress.svg)](https://pypi.org/project/agent-regress/)
-[![Python](https://img.shields.io/pypi/pyversions/agent-regress.svg)](https://pypi.org/project/agent-regress/)
+[![CI](https://github.com/MukundaKatta/agent-run-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/MukundaKatta/agent-run-diff/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/agent-run-diff.svg)](https://pypi.org/project/agent-run-diff/)
+[![Python](https://img.shields.io/pypi/pyversions/agent-run-diff.svg)](https://pypi.org/project/agent-run-diff/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Compare baseline vs current agent runs and surface regressions as **structured reasons**, not vibes. Answers "why does the agent feel worse?" with seven named signals:
@@ -20,13 +20,13 @@ Zero runtime dependencies. Works on any agent framework — you hand it JSONL tr
 ## Install
 
 ```bash
-pip install agent-regress
+pip install agent-run-diff
 ```
 
 ## Quick start
 
 ```bash
-agent-regress baseline.jsonl current.jsonl
+agent-run-diff baseline.jsonl current.jsonl
 ```
 
 Exits `0` on clean, `1` on any regression, `2` on bad input. The markdown report prints to stdout:
@@ -98,7 +98,7 @@ Runs are matched between baseline and current by `case_id`.
 Defaults are transparent (1.3x bloat, 0.7 output-drift F1) and overridable:
 
 ```bash
-agent-regress base.jsonl curr.jsonl \
+agent-run-diff base.jsonl curr.jsonl \
   --step-ratio 1.5 \
   --latency-ratio 2.0 \
   --cost-ratio 1.2 \
@@ -114,7 +114,7 @@ The `--min-latency-ms` and `--min-cost-usd` floors prevent noise on trivially-sh
 ```yaml
 - name: Compare against baseline
   run: |
-    agent-regress \
+    agent-run-diff \
       baselines/2026-04-20.jsonl \
       runs/$GITHUB_SHA.jsonl \
       --format json > regression.json
@@ -132,7 +132,7 @@ The workflow step fails when any regression is detected (exit 1). Attach `regres
 
 ```python
 from pathlib import Path
-from agent_regress import parse_runs_file, analyze, render_markdown, Thresholds
+from agent_run_diff import parse_runs_file, analyze, render_markdown, Thresholds
 
 baseline = parse_runs_file("baseline.jsonl")
 current = parse_runs_file("current.jsonl")

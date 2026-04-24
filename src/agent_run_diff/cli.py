@@ -1,4 +1,4 @@
-"""Command-line entry point for agent-regress."""
+"""Command-line entry point for agent-run-diff."""
 
 from __future__ import annotations
 
@@ -7,15 +7,15 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
-from agent_regress import __version__
-from agent_regress.analyzers import DEFAULTS, Thresholds, analyze
-from agent_regress.parser import parse_runs_file
-from agent_regress.reporter import render_json, render_markdown
+from agent_run_diff import __version__
+from agent_run_diff.analyzers import DEFAULTS, Thresholds, analyze
+from agent_run_diff.parser import parse_runs_file
+from agent_run_diff.reporter import render_json, render_markdown
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="agent-regress",
+        prog="agent-run-diff",
         description=(
             "Compare baseline vs current agent runs and surface regressions "
             "as structured reasons: success loss, new errors, failed tool "
@@ -75,7 +75,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--version",
         action="version",
-        version=f"agent-regress {__version__}",
+        version=f"agent-run-diff {__version__}",
     )
     args = parser.parse_args(argv)
 

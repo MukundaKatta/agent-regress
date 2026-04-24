@@ -4,7 +4,7 @@
 
 ### Added
 - Initial release.
-- CLI `agent-regress baseline.jsonl current.jsonl` reports regressions across 7 signals: success loss, new error signatures, tool failure rises, output drift (token-F1), step bloat, latency bloat, cost bloat.
+- CLI `agent-run-diff baseline.jsonl current.jsonl` reports regressions across 7 signals: success loss, new error signatures, tool failure rises, output drift (token-F1), step bloat, latency bloat, cost bloat.
 - Library API: `parse_run`, `parse_runs_file`, `parse_runs_text`, `analyze`, `render_markdown`, `render_json`, `Thresholds`, `Run`, `Step`, `RegressionReport`, `ToolFailureDiff`.
 - Lenient trace parser: snake_case and camelCase, multiple field aliases, auto-sums totals from steps when absent.
 - Configurable thresholds via CLI flags or `Thresholds` dataclass; absolute floors prevent noise on trivially-short / trivially-cheap runs.

@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from agent_regress.parser import parse_run, parse_runs_file, parse_runs_text
+from agent_run_diff.parser import parse_run, parse_runs_file, parse_runs_text
 
 
 def test_parse_minimal_snake_case() -> None:

@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 from typing import Any, Iterable
 
-from agent_regress.models import Run, Step
+from agent_run_diff.models import Run, Step
 
 
 def _pick(d: dict, *keys: str, default: Any = None) -> Any:

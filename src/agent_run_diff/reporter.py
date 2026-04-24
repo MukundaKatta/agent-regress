@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict
 
-from agent_regress.models import RegressionReport
+from agent_run_diff.models import RegressionReport
 
 
 def _pct(f: float) -> str:

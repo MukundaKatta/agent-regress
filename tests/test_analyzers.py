@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from agent_regress.analyzers import (
+from agent_run_diff.analyzers import (
     DEFAULTS,
     Thresholds,
     analyze,
@@ -14,7 +14,7 @@ from agent_regress.analyzers import (
     analyze_success_loss,
     analyze_tool_failures,
 )
-from agent_regress.models import Run, Step
+from agent_run_diff.models import Run, Step
 
 
 def _run(
